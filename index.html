@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Portrait</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        #portrait {
+            font-family: monospace;
+            font-size: 6px;
+            line-height: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+
+            /* Lock the div size to exactly the screen size */
+            width: 2s000vw;
+            height: 2s000vh;
+
+            /* Add 'fixed' so the background anchors to the viewport, not the scrollable content */
+            background: url('4480.jpg') center/cover no-repeat fixed;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<div id="portrait"></div>
+
+<script>
+    const text = "I LOVE YOU ";
+    let output = "";
+
+    // You can probably lower this number now since the div won't grow beyond the screen
+    for (let i = 0; i < 50000; i++) {
+        output += text;
+    }
+
+    document.getElementById("portrait").innerText = output;
+</script>
+
+</body>
+</html>
